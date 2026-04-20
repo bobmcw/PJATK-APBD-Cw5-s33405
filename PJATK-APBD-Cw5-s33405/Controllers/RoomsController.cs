@@ -1,0 +1,22 @@
+using Microsoft.AspNetCore.Mvc;
+using PJATK_APBD_Cw5_s33405.Models;
+
+namespace PJATK_APBD_Cw5_s33405.Controllers;
+
+[ApiController]
+[Route("[controller]")]
+public class RoomsController : ControllerBase
+{
+    private static List<Room> _rooms =
+    [
+        new Room("Classroom", 100, 2, 30, true),
+        new Room("Conference room", 101, 0, 100, false),
+        new Room("Auditorium", 102, 1, 300, true)
+    ];
+    
+    [HttpGet]
+    public IEnumerable<Room> Get()
+    {
+        return _rooms;
+    }
+}
