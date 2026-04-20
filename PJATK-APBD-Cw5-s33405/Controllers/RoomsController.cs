@@ -19,4 +19,10 @@ public class RoomsController : ControllerBase
     {
         return _rooms;
     }
+
+    [HttpGet("{id:int}")]
+    public ActionResult<Room> GetById(int id)
+    {
+        return Ok(_rooms.First(r => r.Id == id));
+    }
 }
