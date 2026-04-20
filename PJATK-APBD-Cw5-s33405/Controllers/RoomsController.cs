@@ -25,4 +25,11 @@ public class RoomsController : ControllerBase
     {
         return Ok(_rooms.First(r => r.Id == id));
     }
+
+    [HttpGet("building/{id:int}")]
+    public ActionResult<IEnumerable<Room>> GetFromBuilding(int id)
+    {
+       var rooms = _rooms.Where(r => r.BuildingCode == id).ToList();
+       return Ok(rooms);
+    }
 }
