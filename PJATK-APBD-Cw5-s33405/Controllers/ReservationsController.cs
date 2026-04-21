@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
+using PJATK_APBD_Cw5_s33405.DTOs;
 using PJATK_APBD_Cw5_s33405.Enums;
 using PJATK_APBD_Cw5_s33405.Models;
 
@@ -47,6 +48,15 @@ public class ReservationsController : ControllerBase
         }
 
         return Ok(reservation);
+    }
+
+    [HttpPost]
+    public ActionResult Put(ReservationDto dto)
+    {
+        var reservation = new Reservation(dto.RoomId, dto.OrganizationName, dto.Topic, dto.Date, dto.StartHour,
+            dto.endHour, dto.Status);
+        _reservations.Add(reservation);
+        return CreatedAtAction(nameof(GetById), new { id = reservation.Id }, reservation);
     }
     
     
