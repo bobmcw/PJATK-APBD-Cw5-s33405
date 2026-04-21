@@ -11,7 +11,7 @@ public class Reservation(int roomId, string organizationName, string topic, Date
     public string Topic { get; set; } = topic;
     public DateTime Date { get; set; } = date;
     public int StartHour { get; set; } = startHour;
-    public int EndTime { get; set; } = endHour;
+    public int EndHour { get; set; } = endHour;
     public Status Status { get; set; } = status;
 
 }
