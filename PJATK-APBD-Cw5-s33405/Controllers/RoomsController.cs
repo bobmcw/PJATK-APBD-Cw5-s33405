@@ -1,4 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
+using PJATK_APBD_Cw5_s33405.DTOs;
 using PJATK_APBD_Cw5_s33405.Models;
 
 namespace PJATK_APBD_Cw5_s33405.Controllers;
@@ -42,5 +43,13 @@ public class RoomsController : ControllerBase
     {
        var rooms = _rooms.Where(r => r.BuildingCode == id).ToList();
        return Ok(rooms);
+    }
+
+    [HttpPost]
+    public ActionResult Add(RoomDto dto)
+    {
+        var room = new Room(dto.Name, dto.BuildingCode, dto.Floor, dto.Capacity, dto.HasProjector);
+        _rooms.Add(room);
+        return CreatedAtAction(nameof(GetById), new { id = room.Id }, room);
     }
 }
