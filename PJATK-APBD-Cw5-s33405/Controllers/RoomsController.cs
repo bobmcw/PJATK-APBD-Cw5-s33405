@@ -66,4 +66,17 @@ public class RoomsController : ControllerBase
         room.HasProjector = dto.HasProjector;
         return NoContent();
     }
+
+    [HttpDelete("{id:int}")]
+    public ActionResult Delete(int id)
+    {
+        var room = _rooms.FirstOrDefault(r => r.Id == id);
+        if (room is null)
+        {
+            return NotFound($"Room with id {id} not found");
+        }
+
+        _rooms.Remove(room);
+        return NoContent();
+    }
 }
