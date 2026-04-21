@@ -4,7 +4,7 @@ using PJATK_APBD_Cw5_s33405.Models;
 namespace PJATK_APBD_Cw5_s33405.Controllers;
 
 [ApiController]
-[Route("[controller]")]
+[Route("api/[controller]")]
 public class RoomsController : ControllerBase
 {
     private static List<Room> _rooms =
