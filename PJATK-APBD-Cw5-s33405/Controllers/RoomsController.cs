@@ -52,4 +52,18 @@ public class RoomsController : ControllerBase
         _rooms.Add(room);
         return CreatedAtAction(nameof(GetById), new { id = room.Id }, room);
     }
+
+    [HttpPut("{id:int}")]
+    public ActionResult Put(int id, RoomUpdateDto dto)
+    {
+        var room = _rooms.FirstOrDefault(e => e.Id == id);
+        if (room is null)
+        {
+            return NotFound($"Room with id {id} not found");
+        }
+
+        room.Name = dto.Name;
+        room.HasProjector = dto.HasProjector;
+        return NoContent();
+    }
 }
