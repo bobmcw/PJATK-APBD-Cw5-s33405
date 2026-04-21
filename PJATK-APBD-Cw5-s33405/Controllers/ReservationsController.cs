@@ -25,7 +25,7 @@ public class ReservationsController : ControllerBase
     [HttpGet("{id:int}")]
     public ActionResult<Reservation> GetById(int id)
     {
-        var reservation = _reservations.Where(r => r.Id == id).FirstOrDefault();
+        var reservation = _reservations.FirstOrDefault(r => r.Id == id);
         if (reservation is null)
         {
             return NotFound($"no reservation with if {id}");
