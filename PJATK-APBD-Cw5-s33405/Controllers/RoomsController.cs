@@ -15,9 +15,20 @@ public class RoomsController : ControllerBase
     ];
     
     [HttpGet]
-    public IEnumerable<Room> Get()
+    public IEnumerable<Room> Get([FromQuery] int? minCapacity, [FromQuery] bool? hasProjector, [FromQuery] bool? activeOnly)
     {
-        return _rooms;
+        var rooms = _rooms;
+        if (hasProjector ?? false)
+        {
+            rooms = rooms.Where(r => r.HasProjector).ToList();
+        }
+
+        if (activeOnly ?? false)
+        {
+            rooms = rooms.Where(r => r.IsActive).ToList();
+        }
+
+        return rooms.Where(r => r.Capacity > (minCapacity ?? 0)).ToList();
     }
 
     [HttpGet("{id:int}")]
