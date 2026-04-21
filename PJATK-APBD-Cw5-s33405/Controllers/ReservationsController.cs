@@ -73,5 +73,18 @@ public class ReservationsController : ControllerBase
         reservation.Status = dto.Status;
         return NoContent();
     }
+
+    [HttpDelete("{id:int}")]
+    public ActionResult Delete(int id)
+    {
+        var reservation = _reservations.FirstOrDefault(r => r.Id == id);
+        if (reservation is null)
+        {
+            return NotFound($"no reservation with id {id}");
+        }
+
+        _reservations.Remove(reservation);
+        return NoContent();
+    }
     
 }
