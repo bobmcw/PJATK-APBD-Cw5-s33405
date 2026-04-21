@@ -11,15 +11,30 @@ public class ReservationsController : ControllerBase
 {
     private static List<Reservation> _reservations =
     [
-        new Reservation("Pjatk", "Database", DateTime.Today, 13, 20, Status.Confirmed),
-        new Reservation("WSB Merito", "XD", DateTime.Today, 11, 12, Status.Confirmed),
-        new Reservation("Prostokatny stol z dirta", "Gaming", DateTime.Today, 1, 23, Status.Confirmed),
+        new Reservation(1, "Pjatk", "Database", DateTime.Today, 13, 20, Status.Canceled),
+        new Reservation(2, "WSB Merito", "XD", DateTime.Today, 11, 12, Status.Planned),
+        new Reservation(3, "Prostokatny stol z dirta", "Gaming", DateTime.Today, 1, 23, Status.Confirmed),
     ];
 
     [HttpGet]
-    public ActionResult<IEnumerable<Reservation>> Get()
+    public ActionResult<IEnumerable<Reservation>> Get([FromQuery] DateTime? date, Status? status, int? roomId)
     {
-        return _reservations;
+        var reservations = _reservations;
+        if (date is not null)
+        {
+            reservations = reservations.Where(r => r.Date == date).ToList();
+        }
+
+        if (status is not null)
+        {
+            reservations = reservations.Where(r => r.Status == status).ToList();
+        }
+
+        if (roomId is not null)
+        {
+            reservations = _reservations.Where(r => r.RoomId == roomId).ToList();
+        }
+        return reservations;
     }
 
     [HttpGet("{id:int}")]
@@ -33,4 +48,6 @@ public class ReservationsController : ControllerBase
 
         return Ok(reservation);
     }
+    
+    
 }
