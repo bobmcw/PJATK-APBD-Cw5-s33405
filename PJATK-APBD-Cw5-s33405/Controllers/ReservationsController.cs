@@ -51,13 +51,27 @@ public class ReservationsController : ControllerBase
     }
 
     [HttpPost]
-    public ActionResult Put(ReservationDto dto)
+    public ActionResult Post(ReservationDto dto)
     {
         var reservation = new Reservation(dto.RoomId, dto.OrganizationName, dto.Topic, dto.Date, dto.StartHour,
             dto.endHour, dto.Status);
         _reservations.Add(reservation);
         return CreatedAtAction(nameof(GetById), new { id = reservation.Id }, reservation);
     }
-    
+
+    [HttpPut("{id:int}")]
+    public ActionResult Put(int id, ReservationUpdateDto dto)
+    {
+        var reservation = _reservations.FirstOrDefault(r => r.Id == id);
+        if (reservation is null)
+        {
+            return NotFound($"no reservation with id {id}");
+        }
+
+        reservation.StartHour = dto.StartHour;
+        reservation.EndHour = dto.EndHour;
+        reservation.Status = dto.Status;
+        return NoContent();
+    }
     
 }
